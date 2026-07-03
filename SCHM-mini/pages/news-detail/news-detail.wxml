@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="header">
+    <text class="title">资讯详情</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <view class="content" wx:if="{{!loading && news}}">
+    <view class="cover-section">
+      <image class="cover-image" src="{{news.coverImg}}" mode="aspectFill" wx:if="{{news.coverImg}}" binderror="onCoverError"></image>
+      <view class="cover-placeholder" wx:else>{{['📰','🍎','🧘','💪'][Math.floor(Math.random() * 4)]}}</view>
+    </view>
+
+    <view class="article-section">
+      <view class="article-header">
+        <text class="article-title">{{news.title}}</text>
+          <view class="article-meta">
+          <view class="article-tag" style="background:{{news.catBg}};color:{{news.catColor}}">{{news.categoryName}}</view>
+          <text class="article-date">{{news.createTime}}</text>
+        </view>
+      </view>
+
+      <view class="article-body">
+        <text class="article-content">{{news.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

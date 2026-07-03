@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="header">
+    <text class="title">就诊详情</text>
+  </view>
+
+  <view class="content">
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{record}}" class="detail-card">
+      <view class="info-row">
+        <text class="info-label">就诊日期</text>
+        <text class="info-value">{{record.createTime}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">科室</text>
+        <text class="info-value">{{record.departmentName}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">医生</text>
+        <text class="info-value">{{record.doctorName}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">诊断</text>
+        <text class="info-value">{{record.diagnosis}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">处方</text>
+        <text class="info-value">{{record.prescription || '无'}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">医嘱</text>
+        <text class="info-value">{{record.advice || '无特殊医嘱'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="header">
+    <text class="title">健康资讯</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <view class="category-bar">
+    <scroll-view scroll-x="true">
+      <view class="category-list">
+        <view class="category-item {{currentCategory === 'all' ? 'active' : ''}}"
+              bindtap="switchCategory" data-category="all">全部</view>
+        <view class="category-item {{currentCategory === 'MENTAL_HEALTH' ? 'active' : ''}}"
+              bindtap="switchCategory" data-category="MENTAL_HEALTH">心理健康</view>
+        <view class="category-item {{currentCategory === 'DIET' ? 'active' : ''}}"
+              bindtap="switchCategory" data-category="DIET">饮食健康</view>
+        <view class="category-item {{currentCategory === 'COMMON_ILLNESS' ? 'active' : ''}}"
+              bindtap="switchCategory" data-category="COMMON_ILLNESS">常见疾病</view>
+        <view class="category-item {{currentCategory === 'EXERCISE' ? 'active' : ''}}"
+              bindtap="switchCategory" data-category="EXERCISE">运动健身</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="content">
+    <view class="news-list" wx:if="{{newsList.length > 0}}">
+      <view class="news-card" wx:for="{{newsList}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+        <image class="news-cover" src="{{item.coverUrl}}" mode="aspectFill" wx:if="{{item.coverUrl}}" binderror="onImageError" data-index="{{index}}"></image>
+        <view class="news-cover-icon" wx:else>{{['📰','🍎','🧘','💪'][index % 4]}}</view>
+        <view class="news-info">
+          <view class="news-header">
+            <text class="news-title">{{item.title}}</text>
+          </view>
+          <text class="news-summary">{{item.summary || item.content}}</text>
+          <view class="news-footer">
+            <view class="news-tag" style="background:{{item.catBg}};color:{{item.catColor}}">{{item.categoryName}}</view>
+            <text class="news-date">{{item.createTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📰</text>
+      <text class="empty-text">暂无资讯</text>
+    </view>
+  </view>
+</view>

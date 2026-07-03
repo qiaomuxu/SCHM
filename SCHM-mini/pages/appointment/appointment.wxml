@@ -1,0 +1,143 @@
+<view class="page">
+  <view class="header">
+    <text class="title">预约挂号</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <view class="step-indicator">
+    <view class="step {{step >= 1 ? 'active' : ''}}">
+      <view class="step-num">1</view>
+      <text class="step-text">选择科室</text>
+    </view>
+    <view class="step-line {{step > 1 ? 'active' : ''}}"></view>
+    <view class="step {{step >= 2 ? 'active' : ''}}">
+      <view class="step-num">2</view>
+      <text class="step-text">选择医生</text>
+    </view>
+    <view class="step-line {{step > 2 ? 'active' : ''}}"></view>
+    <view class="step {{step >= 3 ? 'active' : ''}}">
+      <view class="step-num">3</view>
+      <text class="step-text">确认预约</text>
+    </view>
+  </view>
+
+  <view class="content">
+    <view wx:if="{{step === 1}}" class="step-content">
+      <view class="section-title">请选择科室</view>
+      <view class="department-list">
+        <view class="department-item {{selectedDepartment.id === item.id ? 'selected' : ''}}"
+              wx:for="{{departments}}" wx:key="id"
+              bindtap="selectDepartment" data-item="{{item}}">
+          <text class="dept-icon">🏥</text>
+          <view class="dept-info">
+            <text class="dept-name">{{item.name}}</text>
+            <text class="dept-desc">{{item.description || '专业医疗服务'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{step === 2}}" class="step-content">
+      <view class="section-title">选择医生</view>
+      <view class="doctor-list">
+        <view class="doctor-item {{selectedDoctor.id === item.id ? 'selected' : ''}}"
+              wx:for="{{doctors}}" wx:key="id"
+              bindtap="selectDoctor" data-item="{{item}}">
+          <view class="doctor-avatar">{{item.name ? item.name[0] : '👨'}}</view>
+          <view class="doctor-info">
+            <view class="doctor-header">
+              <text class="doctor-name">{{item.name || item.realName}}</text>
+              <text class="doctor-title">{{item.title || '医生'}}</text>
+            </view>
+            <text class="doctor-specialty">{{item.expertise || '全科'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="date-selector">
+        <view class="section-title">选择日期</view>
+        <scroll-view class="date-scroll" scroll-x="true">
+          <view class="date-list">
+            <view class="date-item {{selectedDate === item.date ? 'selected' : ''}}"
+                  wx:for="{{availableDates}}" wx:key="date"
+                  bindtap="selectDate" data-date="{{item.date}}">
+              <text class="date-week">{{item.weekDay}}</text>
+              <text class="date-day">{{item.day}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view class="time-selector">
+        <view class="section-title">选择时段</view>
+        <view class="time-list">
+          <view class="time-item {{selectedTimeSlot === 'MORNING' ? 'selected' : ''}} {{slotStatus.MORNING === 'disabled' ? 'disabled' : ''}}"
+                bindtap="{{slotStatus.MORNING === 'disabled' ? '' : 'selectTimeSlot'}}" data-slot="MORNING">
+            <text class="time-text">上午</text>
+            <text class="time-aval">{{slotStatus.MORNING === 'disabled' ? '已过期' : '可预约'}}</text>
+          </view>
+          <view class="time-item {{selectedTimeSlot === 'AFTERNOON' ? 'selected' : ''}} {{slotStatus.AFTERNOON === 'disabled' ? 'disabled' : ''}}"
+                bindtap="{{slotStatus.AFTERNOON === 'disabled' ? '' : 'selectTimeSlot'}}" data-slot="AFTERNOON">
+            <text class="time-text">下午</text>
+            <text class="time-aval">{{slotStatus.AFTERNOON === 'disabled' ? '已过期' : '可预约'}}</text>
+          </view>
+          <view class="time-item {{selectedTimeSlot === 'EVENING' ? 'selected' : ''}} {{slotStatus.EVENING === 'disabled' ? 'disabled' : ''}}"
+                bindtap="{{slotStatus.EVENING === 'disabled' ? '' : 'selectTimeSlot'}}" data-slot="EVENING">
+            <text class="time-text">晚上</text>
+            <text class="time-aval">{{slotStatus.EVENING === 'disabled' ? '已过期' : '可预约'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="loading-tip" wx:if="{{loadingSchedule}}">
+        <text>正在加载排班信息...</text>
+      </view>
+    </view>
+
+    <view wx:if="{{step === 3}}" class="step-content">
+      <view class="section-title">确认预约信息</view>
+      <view class="confirm-card">
+        <view class="confirm-item">
+          <text class="confirm-label">科室</text>
+          <text class="confirm-value">{{selectedDepartment.name}}</text>
+        </view>
+        <view class="confirm-item">
+          <text class="confirm-label">医生</text>
+          <text class="confirm-value">{{selectedDoctor.name || selectedDoctor.realName}}</text>
+        </view>
+        <view class="confirm-item">
+          <text class="confirm-label">日期</text>
+          <text class="confirm-value">{{selectedDateStr}}</text>
+        </view>
+        <view class="confirm-item">
+          <text class="confirm-label">时段</text>
+          <text class="confirm-value">{{timeSlotText}}</text>
+        </view>
+        <view class="confirm-item">
+          <text class="confirm-label">专长</text>
+          <text class="confirm-value">{{selectedDoctor.expertise || '全科'}}</text>
+        </view>
+      </view>
+
+      <view class="symptom-input">
+        <view class="section-title">症状描述（选填）</view>
+        <textarea class="textarea" placeholder="请简单描述您的症状..."
+                  value="{{symptoms}}" bindinput="onSymptomsInput"
+                  maxlength="200"></textarea>
+      </view>
+
+      <view class="notice">
+        <text class="notice-title">📌 预约须知</text>
+        <text class="notice-text">1. 请如实填写预约信息</text>
+        <text class="notice-text">2. 就诊时请携带有效证件</text>
+        <text class="notice-text">3. 如需取消，请提前1小时操作</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="next-btn {{canNext ? '' : 'disabled'}}" bindtap="{{step === 3 ? 'submitAppointment' : 'nextStep'}}">
+      {{step === 3 ? '确认预约' : '下一步'}}
+    </button>
+  </view>
+</view>

@@ -1,0 +1,106 @@
+<view class="container">
+  <view class="logo-section">
+    <text class="app-name">校园健康</text>
+    <text class="app-slogan">守护每一份健康</text>
+  </view>
+
+  <view class="form-card">
+    <view class="form-header">
+      <text class="form-title">欢迎登录</text>
+      <text class="form-subtitle">选择登录方式</text>
+    </view>
+
+    <button class="wechat-login-btn" bindtap="onWechatLogin">
+      <text class="wechat-icon-text">💬</text>
+      <text class="wechat-btn-text">微信一键登录</text>
+    </button>
+
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">或</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <button class="account-login-btn" bindtap="switchToLogin">
+      <text class="btn-text">账号密码登录</text>
+    </button>
+
+    <view class="register-link">
+      <text class="link-text">还没有账号？</text>
+      <text class="link-btn" bindtap="switchToRegister">立即注册</text>
+    </view>
+
+    <view class="footer">
+      <text class="footer-text">登录即表示同意</text>
+      <text class="footer-link">《用户协议》</text>
+      <text class="footer-text">和</text>
+      <text class="footer-link">《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- 账号密码登录弹层 -->
+  <view class="overlay {{showLoginForm ? '' : 'hidden'}}" catchtap="backToWechat"></view>
+  <view class="slide-panel {{showLoginForm && !isRegister ? 'show' : ''}}">
+    <view class="panel-header">
+      <text class="panel-title">账号登录</text>
+      <text class="panel-subtitle">使用学生账号登录</text>
+    </view>
+    <view class="input-group">
+      <view class="input-item">
+        <text class="input-icon">👤</text>
+        <input class="input-field" placeholder="手机号/用户名" value="{{username}}" bindinput="onInput" data-field="username" />
+      </view>
+      <view class="input-item">
+        <text class="input-icon">🔒</text>
+        <input class="input-field" placeholder="密码" password value="{{password}}" bindinput="onInput" data-field="password" />
+      </view>
+    </view>
+    <button class="login-btn" bindtap="handleLogin" disabled="{{loading}}">
+      <text class="btn-text">{{loading ? '登录中...' : '登 录'}}</text>
+    </button>
+    <view class="panel-footer">
+      <text class="link-text" bindtap="backToWechat">返回</text>
+      <text class="link-btn" bindtap="switchToRegister">去注册</text>
+    </view>
+  </view>
+
+  <!-- 注册弹层 -->
+  <view class="overlay {{showLoginForm && isRegister ? '' : 'hidden'}}" catchtap="backToWechat"></view>
+  <view class="slide-panel {{showLoginForm && isRegister ? 'show' : ''}}">
+    <view class="panel-header">
+      <text class="panel-title">注册账号</text>
+      <text class="panel-subtitle">填写信息完成注册</text>
+    </view>
+    <view class="input-group">
+      <view class="input-item">
+        <text class="input-icon">👤</text>
+        <input class="input-field" placeholder="真实姓名" value="{{regUsername}}" bindinput="onInput" data-field="regUsername" />
+      </view>
+      <view class="input-item">
+        <text class="input-icon">🔒</text>
+        <input class="input-field" placeholder="密码（至少6位）" password value="{{regPassword}}" bindinput="onInput" data-field="regPassword" />
+      </view>
+      <view class="input-item">
+        <text class="input-icon">📱</text>
+        <input class="input-field" placeholder="手机号" type="number" maxlength="11" value="{{regPhone}}" bindinput="onInput" data-field="regPhone" />
+      </view>
+      <view class="input-item">
+        <text class="input-icon">🎓</text>
+        <input class="input-field" placeholder="学号" value="{{regStudentNo}}" bindinput="onInput" data-field="regStudentNo" />
+      </view>
+      <view class="input-item">
+        <text class="input-icon">⚤</text>
+        <picker range="{{['男','女']}}" value="{{regGender - 1}}" bindchange="onGenderChange">
+          <text class="input-field">{{regGender === 1 ? '男' : '女'}}</text>
+        </picker>
+      </view>
+    </view>
+    <button class="login-btn" bindtap="handleRegister" disabled="{{loading}}">
+      <text class="btn-text">{{loading ? '注册中...' : '注 册'}}</text>
+    </button>
+    <view class="panel-footer">
+      <text class="link-text" bindtap="backToWechat">返回</text>
+      <text class="link-btn" bindtap="switchToLogin">去登录</text>
+    </view>
+  </view>
+</view>

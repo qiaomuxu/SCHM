@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/index/index",
+    "pages/appointment/appointment",
+    "pages/my-appointments/my-appointments",
+    "pages/news/news",
+    "pages/news-detail/news-detail",
+    "pages/chat/chat",
+    "pages/profile/profile",
+    "pages/profile-edit/profile-edit",
+    "pages/health-data/health-data",
+    "pages/medical-records/medical-records",
+    "pages/medical-record-detail/medical-record-detail",
+    "pages/feedback/feedback",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "校园健康管理系统",
+    "navigationBarBackgroundColor": "#667eea",
+    "backgroundColor": "#f5f7fa"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

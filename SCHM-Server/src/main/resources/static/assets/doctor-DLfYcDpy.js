@@ -1,0 +1,1 @@
+import{p as o}from"./index-J6PWmZ9_.js";function c(){return o.get("/doctors")}function n(t){return o.post("/doctors",t)}function s(t,r){return o.put(`/doctors/${t}`,r)}function u(t){return o.delete(`/doctors/${t}`)}function a(t){return o.put(`/doctors/${t}/enable`)}function d(t){return o.put(`/doctors/${t}/disable`)}export{d as a,n as c,u as d,a as e,c as g,s as u};

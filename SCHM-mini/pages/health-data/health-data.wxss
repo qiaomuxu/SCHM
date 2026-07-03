@@ -1,0 +1,207 @@
+.page {
+  min-height: 100vh;
+  background-color: #f0f4f8;
+  padding-bottom: 80rpx;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.back {
+  position: absolute;
+  left: 30rpx;
+  font-size: 36rpx;
+  color: #fff;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.content {
+  padding: 120rpx 30rpx 30rpx 30rpx;
+}
+
+.step-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  color: #fff;
+  margin-bottom: 30rpx;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.step-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.step-date {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.step-main {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+}
+
+.step-count {
+  font-size: 80rpx;
+  font-weight: bold;
+}
+
+.step-unit {
+  font-size: 32rpx;
+  margin-left: 10rpx;
+  opacity: 0.9;
+}
+
+.step-goal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  opacity: 0.9;
+  margin-bottom: 15rpx;
+}
+
+.progress {
+  font-weight: bold;
+}
+
+.step-bar {
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.step-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 6rpx;
+  transition: width 0.3s;
+}
+
+.bmi-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+.bmi-main {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.bmi-value {
+  font-size: 60rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.bmi-status {
+  padding: 8rpx 24rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #fff;
+}
+
+.bmi-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 15rpx;
+  padding: 0 10rpx;
+}
+
+.bmi-bar {
+  height: 16rpx;
+  background: linear-gradient(to right, #5adbcf, #4ade80, #fbbf24, #f87171);
+  border-radius: 8rpx;
+  position: relative;
+}
+
+.bmi-indicator {
+  position: absolute;
+  top: -8rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: #333;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.3);
+  transition: left 0.3s;
+}
+
+.suggestion-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.suggestion-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+.tips-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+}
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.tip-item:last-child {
+  margin-bottom: 0;
+}
+
+.tip-icon {
+  color: #667eea;
+  margin-right: 15rpx;
+  font-size: 28rpx;
+}
+
+.tip-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}

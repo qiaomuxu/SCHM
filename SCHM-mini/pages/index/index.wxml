@@ -1,0 +1,117 @@
+<view class="page">
+  <view class="header-card">
+    <view class="header-top">
+      <view class="greeting">
+        <text class="greeting-text">你好，{{userInfo.realName || '用户'}}</text>
+        <text class="greeting-date">{{currentDate}}</text>
+      </view>
+      <view class="user-avatar" bindtap="goToProfile">
+        <text class="avatar-text">{{userInfo.realName ? userInfo.realName[0] : '👤'}}</text>
+      </view>
+    </view>
+    <view class="weather-card">
+      <text class="weather-icon">{{weather.icon}}</text>
+      <view class="weather-info">
+        <text class="weather-temp">{{weather.temp}}°C</text>
+        <text class="weather-desc">{{weather.text}}</text>
+      </view>
+      <text class="weather-tip">{{weather.tip}}</text>
+    </view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-item primary" bindtap="goToAppointment">
+      <view class="action-icon">📅</view>
+      <view class="action-info">
+        <text class="action-title">预约挂号</text>
+        <text class="action-desc">快速预约医生</text>
+      </view>
+    </view>
+    <view class="action-item success" bindtap="goToChat">
+      <view class="action-icon">🤖</view>
+      <view class="action-info">
+        <text class="action-title">AI健康助手</text>
+        <text class="action-desc">智能健康咨询</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="health-banner" bindtap="goToHealthData">
+    <view class="health-icon">❤️</view>
+    <view class="health-info">
+      <text class="health-title">健康数据</text>
+      <text class="health-desc">查看步数与BMI健康建议</text>
+    </view>
+    <text class="health-arrow">›</text>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title-group">
+        <text class="section-title">我的预约</text>
+      </view>
+      <view class="section-more" bindtap="goToMyAppointments">
+        <text>查看全部</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="appointments-scroll">
+      <view class="appointment-card" wx:for="{{recentAppointments}}" wx:key="id">
+        <view class="appt-status status-{{item.status}}">{{item.statusText}}</view>
+        <view class="appt-info">
+          <text class="appt-dept">{{item.departmentName}}</text>
+          <text class="appt-doctor">{{item.doctorName}}</text>
+        </view>
+        <view class="appt-time">{{item.appointmentDate}} {{item.timeSlotText}}</view>
+      </view>
+      <view class="empty-appointments" wx:if="{{recentAppointments.length === 0}}">
+        <text class="empty-text">暂无预约记录</text>
+        <view class="empty-btn" bindtap="goToAppointment">去预约</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title-group">
+        <text class="section-title">健康资讯</text>
+      </view>
+      <view class="section-more" bindtap="goToNews">
+        <text>更多</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="news-list">
+      <view class="news-card" wx:for="{{newsList}}" wx:key="id" bindtap="goToNewsDetail" data-id="{{item.id}}">
+        <image class="news-thumb" src="{{item.coverUrl}}" mode="aspectFill" wx:if="{{item.coverUrl}}" binderror="onNewsImageError" data-index="{{index}}"></image>
+        <view class="news-cover-icon" wx:else>{{['📰','🍎','🧘','💪'][index % 4]}}</view>
+        <view class="news-content">
+          <text class="news-title">{{item.title}}</text>
+          <view class="news-meta">
+            <view class="news-tag-mini" style="background:{{item.catBg}};color:{{item.catColor}}">{{item.categoryName}}</view>
+            <text class="news-date">{{item.createTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="nav-item active">
+      <text class="nav-icon">🏠</text>
+      <text class="nav-text">首页</text>
+    </view>
+    <view class="nav-item" bindtap="goToAppointment">
+      <text class="nav-icon">📋</text>
+      <text class="nav-text">预约</text>
+    </view>
+    <view class="nav-item" bindtap="goToChat">
+      <text class="nav-icon">💬</text>
+      <text class="nav-text">AI助手</text>
+    </view>
+    <view class="nav-item" bindtap="goToProfile">
+      <text class="nav-icon">👤</text>
+      <text class="nav-text">我的</text>
+    </view>
+  </view>
+</view>
